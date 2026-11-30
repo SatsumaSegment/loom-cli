@@ -1,7 +1,7 @@
-from src.loom_cli.cli.args import parse_args
-from src.loom_cli.providers.ollama_client import get_available_models
-from src.loom_cli.project import Project
-from src.loom_cli.cli.prompts import multi_choice
+from loom_cli.cli.args import parse_args
+from loom_cli.providers.ollama_client import get_available_models
+from loom_cli.project import Project
+from loom_cli.cli.prompts import multi_choice
 
 
 def setup() -> Project:
