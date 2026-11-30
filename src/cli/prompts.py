@@ -7,10 +7,8 @@ def multi_choice(choices: list[str]) -> int:
     """Takes in a list of choices and returns the index of the selected choice"""
     choice_tuples = []
 
-    i = 0
-    for choice in choices:
-        choice_tuples.append((i, choice))
-        i += 1
+    for i in range(len(choices)):
+        choice_tuples.append((i, choices[i]))
     
     result = choice(
         message="Select your model.",
