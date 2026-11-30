@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-harness = "loom_cli.cli:main"
+loom = "loom_cli.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
