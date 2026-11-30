@@ -1,5 +1,5 @@
 import ollama
-from exceptions import NoModelsAvailableError
+from src.loom_cli.providers.exceptions import NoModelsAvailableError
 
 
 def get_available_models() -> list[str]:
