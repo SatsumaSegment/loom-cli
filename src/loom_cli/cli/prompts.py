@@ -12,7 +12,7 @@ def multi_choice(choices: list[str]) -> int:
     
     result = choice(
         message="Select your model.",
-        options=choices
+        options=choice_tuples
     )
 
     return result

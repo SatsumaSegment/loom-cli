@@ -1,10 +1,11 @@
 from loom_cli.cli.args import parse_args
-from loom_cli.providers.ollama_client import get_available_models
+from loom_cli.providers.core import get_available_models, get_client
 from loom_cli.project import Project
 from loom_cli.cli.prompts import multi_choice
 
 
 def setup() -> Project:
+    # TODO: implement project loading (i.e. if some file is saved in the project then use it to load in thr project settings and automatically get the client and model for the prject (need a way to change models too))
     # Get full project path
     args = parse_args()
     full_path = args.path.resolve()
@@ -13,10 +14,14 @@ def setup() -> Project:
 
     # Select client & model
     # TODO: Implement more clients
-    available_models = get_available_models() # Possibly move this function and use the client name as an argument to get available models for given client.
-    multi_choice(available_models)
+    clients = ["Ollama"]
+    client_choice = multi_choice(available_models)
+    client = get_client(clients[client_choice])
 
+    available_models = get_available_models(client)
+    model_choice = multi_choice(available_models)
 
+    return Project(path=full_path, client=client_choice, model=model_choice)
 
 
 def run(project: Project):
