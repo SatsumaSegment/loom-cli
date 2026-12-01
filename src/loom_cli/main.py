@@ -15,11 +15,11 @@ def setup() -> Project:
     # Select client & model
     # TODO: Implement more clients
     clients = ["Ollama"]
-    client_choice = multi_choice(clients)
+    client_choice = multi_choice(clients, "Select your client")
     client = get_client(clients[client_choice])
 
     available_models = get_available_models(client)
-    model_choice = multi_choice(available_models)
+    model_choice = multi_choice(available_models, "Select your model")
 
     return Project(path=full_path, client=client_choice, model=model_choice)
 

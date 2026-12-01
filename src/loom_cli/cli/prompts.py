@@ -3,7 +3,7 @@ from prompt_toolkit.shortcuts import choice
 
 
 
-def multi_choice(choices: list[str]) -> int:
+def multi_choice(choices: list[str], msg: str) -> int:
     """Takes in a list of choices and returns the index of the selected choice"""
     choice_tuples = []
 
@@ -11,7 +11,7 @@ def multi_choice(choices: list[str]) -> int:
         choice_tuples.append((i, choices[i]))
     
     result = choice(
-        message="Select your model.",
+        message=msg,
         options=choice_tuples
     )
 
