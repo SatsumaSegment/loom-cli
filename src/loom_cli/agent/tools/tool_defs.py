@@ -38,3 +38,16 @@ write_file_def = {
             }
         }
     }
+
+
+get_file_tree_def = {
+        "type": "function",
+        "function": {
+            "name": "get_file_tree",
+            "description": "Gets the project's file tree, starting from the workspace root.",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+            },
+        }
+    }

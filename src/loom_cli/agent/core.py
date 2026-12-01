@@ -2,7 +2,7 @@ from loom_cli.providers.ollama_client import prompt_ollama_model
 from loom_cli.project import Project
 from typing import Any, Iterator
 from loom_cli.agent.tools.tool_register import TOOL_REGISTER
-from loom_cli.agent.tools.tool_defs import read_file_def, write_file_def
+from loom_cli.agent.tools.tool_defs import read_file_def, write_file_def, get_file_tree_def
 
 
 def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
@@ -16,6 +16,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
     tools = [
         read_file_def,
         write_file_def,
+        get_file_tree_def
     ]
 
     # TODO: Need to abstract the client away so this function works with all clients and doesnt need to repeat code

@@ -26,7 +26,11 @@ def prompt_ollama_model(client: ollama.Client, model: str, messages: list[dict[s
     stream = client.chat(model=model,
                         messages=messages,
                         tools=tools, 
-                        stream=True)
+                        stream=True,
+                        options={
+                            "num_ctx": 32768
+                        },
+                        keep_alive=-1)
 
     tool_calls = []
 
