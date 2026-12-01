@@ -48,7 +48,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
                     if fn is None:
                         result = "Tool does not exists."
                     else:
-                        result = fn(**call.function.arguments)
+                        result = fn(project.path, **call.function.arguments)
                     project.append_chat_message({
                         "role": "tool",
                         "tool_name": call.function.name,

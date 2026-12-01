@@ -28,7 +28,7 @@ def setup() -> Project:
 def run(project: Project):
     while True:
         user_message = get_user_chat_message()
-        print("\n\n[Assisstant]: ", end="", flush=True)
+        print(f"\n\n[{project.model}]: ", end="", flush=True)
         for chunk in prompt_agent(project, user_message):
             print(chunk, flush=True, end="")
         print("\n\n")
