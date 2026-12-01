@@ -15,3 +15,26 @@ read_file_def = {
             }
         }
     }
+
+
+write_file_def = {
+        "type": "function",
+        "function": {
+            "name": "write_file",
+            "description": "Writes the supplied file contents to a given file path. Creates an empty file if no file contents is given.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "file_path": {
+                        "type": "string",
+                        "description": "Relative path to the file from the workspace root (must include file name)."
+                    },
+                    "file_contents": {
+                        "type": "string",
+                        "description": "The content to be written to the file."
+                    },
+                },
+                "required": ["file_path"]
+            }
+        }
+    }
