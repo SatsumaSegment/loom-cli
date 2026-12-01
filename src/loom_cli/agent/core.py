@@ -3,10 +3,11 @@ from loom_cli.providers.ollama_client import prompt_ollama_model
 from loom_cli.project import Project
 from typing import Any, Iterator
 
-def prompt_agent(project: Project, client: ollama.Client, message: dict[str, Any]) -> Iterator[str | list[Any]]:
+def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
     model = project.model
     project.append_chat_message(message) # Append letest message to chat historys
     chat_history = project.chat_history
+    client = project.client
 
     tools = None
 

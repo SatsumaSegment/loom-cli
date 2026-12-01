@@ -1,7 +1,8 @@
 from loom_cli.cli.args import parse_args
 from loom_cli.providers.core import get_available_models, get_client
 from loom_cli.project import Project
-from loom_cli.cli.prompts import multi_choice
+from loom_cli.cli.prompts import multi_choice, get_user_chat_message
+from loom_cli.agent.core import prompt_agent
 
 
 def setup() -> Project:
@@ -21,12 +22,13 @@ def setup() -> Project:
     available_models = get_available_models(client)
     model_choice = multi_choice(available_models, "Select your model")
 
-    return Project(path=full_path, client=client_choice, model=model_choice)
+    return Project(path=full_path, client=client, client_name=client_choice, model=model_choice)
 
 
 def run(project: Project):
-    
-    return
+    while True:
+        user_message = get_user_chat_message()
+        prompt_agent(project, user_message)
 
 
 

@@ -2,11 +2,12 @@
 from typing import Any
 
 class Project:
-    def __init__(self, path: str, client: str, model: str):
+    def __init__(self, path: str, client: Any, client_name: str, model: str):
         self.path = path
         self.client = client
         self.model = model
         self.chat_history = []
+        self.client = client
 
 
     def append_chat_message(self, message: dict[str, Any]):

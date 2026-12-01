@@ -1,5 +1,6 @@
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.shortcuts import choice
+from prompt_toolkit import prompt
 
 
 
@@ -16,3 +17,8 @@ def multi_choice(choices: list[str], msg: str) -> int:
     )
 
     return result
+
+
+def get_user_chat_message():
+    user_message = prompt("[You]: ")
+    return {"role": "user", "content": user_message}
