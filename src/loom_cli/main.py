@@ -28,9 +28,6 @@ def run(project: Project):
     return
 
 
-    # else:
-
-
 
 def main():
     project = setup()
