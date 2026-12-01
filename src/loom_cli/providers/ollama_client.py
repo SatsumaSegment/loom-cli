@@ -1,6 +1,7 @@
 import ollama
 from httpx import ConnectError
 from loom_cli.providers.exceptions import NoModelsAvailableError, LLMClientNotFoundError
+from typing import Any, Iterator
 
 
 def get_ollama_client(host: str | None = None, timeout: float | None = None) -> ollama.Client:
@@ -19,3 +20,22 @@ def get_ollama_models(client: ollama.Client) -> list[str]:
         raise LLMClientNotFoundError("Ollama service is not available. Start the Ollama server with `ollama serve`.")
     except Exception:
         raise Exception
+
+
+def prompt_ollama_model(client: ollama.Client, model: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> Iterator[str | list[Any]]:
+    stream = client.chat(model=model,
+                        messages=messages,
+                        tools=tools, 
+                        stream=True)
+
+    tool_calls = []
+
+    for chunk in stream:
+        if chunk.message.content:
+            yield chunk.message.content
+
+        if chunk.message.tool_calls:
+            tool_calls.extend(chunk.message.tool_calls)
+
+    if tool_calls:
+        yield tool_calls
