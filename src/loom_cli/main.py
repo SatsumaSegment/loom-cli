@@ -22,13 +22,16 @@ def setup() -> Project:
     available_models = get_available_models(client)
     model_choice = multi_choice(available_models, "Select your model")
 
-    return Project(path=full_path, client=client, client_name=client_choice, model=model_choice)
+    return Project(path=full_path, client=client, client_name=clients[client_choice], model=available_models[model_choice])
 
 
 def run(project: Project):
     while True:
         user_message = get_user_chat_message()
-        prompt_agent(project, user_message)
+        print("\n\n[Assisstant]: ", end="", flush=True)
+        for chunk in prompt_agent(project, user_message):
+            print(chunk, flush=True, end="")
+        print("\n\n")
 
 
 

@@ -1,4 +1,3 @@
-import ollama
 from loom_cli.providers.ollama_client import prompt_ollama_model
 from loom_cli.project import Project
 from typing import Any, Iterator
@@ -8,12 +7,13 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
     project.append_chat_message(message) # Append letest message to chat historys
     chat_history = project.chat_history
     client = project.client
+    client_name = project.client_name
 
     tools = None
 
     # TODO: Need to abstract the client away so this function works with all clients and doesnt need to repeat code
-    match client:
-        case ollama.Client():
+    match client_name.lower():
+        case "ollama":
             while True:
                 tool_calls = []
                 assistant_content = ""
