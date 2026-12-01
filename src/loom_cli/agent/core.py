@@ -1,15 +1,19 @@
 from loom_cli.providers.ollama_client import prompt_ollama_model
 from loom_cli.project import Project
 from typing import Any, Iterator
+from loom_cli.agent.tools.tool_register import TOOL_REGISTER
+from loom_cli.agent.tools.tool_defs import read_file_def
+
 
 def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
+    # TODO: System Prompt!
     model = project.model
     project.append_chat_message(message) # Append letest message to chat historys
     chat_history = project.chat_history
     client = project.client
     client_name = project.client_name
 
-    tools = None
+    tools = [read_file_def]
 
     # TODO: Need to abstract the client away so this function works with all clients and doesnt need to repeat code
     match client_name.lower():
@@ -20,7 +24,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
 
                 for chunk in prompt_ollama_model(client, model, chat_history, tools):
                     if isinstance(chunk, list):
-                        tool_calls.append(chunk)
+                        tool_calls.extend(chunk)
                     else:
                         assistant_content += chunk
                         yield chunk
@@ -40,8 +44,11 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
                 })
 
                 for call in tool_calls:
-                    # result = execute_tool(call) TODO: dispatch by call.function.name & call.function.arguments
-                    result = None
+                    fn = TOOL_REGISTER.get(call.function.name)
+                    if fn is None:
+                        result = "Tool does not exists."
+                    else:
+                        result = fn(**call.function.arguments)
                     project.append_chat_message({
                         "role": "tool",
                         "tool_name": call.function.name,
