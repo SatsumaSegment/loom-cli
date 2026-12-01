@@ -2,6 +2,7 @@ import ollama
 from httpx import ConnectError
 from loom_cli.providers.exceptions import NoModelsAvailableError, LLMClientNotFoundError
 from typing import Any, Iterator
+import os
 
 
 def get_ollama_client(host: str | None = None, timeout: float | None = None) -> ollama.Client:
@@ -23,12 +24,16 @@ def get_ollama_models(client: ollama.Client) -> list[str]:
 
 
 def prompt_ollama_model(client: ollama.Client, model: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> Iterator[str | list[Any]]:
+    try:
+        num_ctx = int(os.getenv("CONTEXT_TOKENS", 8192))
+    except:
+        num_ctx = 8192
     stream = client.chat(model=model,
                         messages=messages,
                         tools=tools, 
                         stream=True,
                         options={
-                            "num_ctx": 32768
+                            "num_ctx": num_ctx
                         },
                         keep_alive=-1)
 
