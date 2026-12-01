@@ -4,6 +4,8 @@ from typing import Any, Iterator
 from loom_cli.agent.tools.tool_register import TOOL_REGISTER
 from loom_cli.agent.tools.tool_defs import read_file_def, write_file_def, get_file_tree_def
 
+from prompt_toolkit import print_formatted_text, HTML
+
 
 def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
     # TODO: System Prompt!
@@ -49,6 +51,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
 
                 for call in tool_calls:
                     fn = TOOL_REGISTER.get(call.function.name)
+                    print_formatted_text(HTML(f"<bold>Calling tool: {call.function.name}</bold>"))
                     if fn is None:
                         result = "Tool does not exists."
                     else:

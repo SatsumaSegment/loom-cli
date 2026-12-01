@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 
 
-
 def get_file_tree(project_path: Path) -> str:
     tree = {}
     for root, dirs, files in os.walk(project_path):
