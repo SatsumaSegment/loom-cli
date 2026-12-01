@@ -12,6 +12,7 @@ dependencies = [
     "ollama",
     "prompt_toolkit",
     "python-dotenv",
+    "rich",
 ]
 
 [project.scripts]

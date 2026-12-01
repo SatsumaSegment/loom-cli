@@ -4,6 +4,15 @@ from loom_cli.project import Project
 from loom_cli.cli.prompts import multi_choice, get_user_chat_message
 from loom_cli.agent.core import prompt_agent
 
+from prompt_toolkit import HTML, print_formatted_text
+from rich.markdown import Markdown
+from rich.console import Console
+from rich.live import Live
+
+
+printfm = print_formatted_text
+console = Console()
+
 
 def setup() -> Project:
     # TODO: implement project loading (i.e. if some file is saved in the project then use it to load in thr project settings and automatically get the client and model for the prject (need a way to change models too))
@@ -28,9 +37,22 @@ def setup() -> Project:
 def run(project: Project):
     while True:
         user_message = get_user_chat_message()
-        print(f"\n\n[{project.model}]: ", end="", flush=True)
-        for chunk in prompt_agent(project, user_message):
-            print(chunk, flush=True, end="")
+
+        printfm(HTML(f"\n\n<purple>[{project.model}]</purple>"), flush=True)
+
+        accumulated = ""
+        with Live(
+            Markdown(""),
+            console=console,
+            refresh_per_second=12,
+            transient=True,
+        ) as live:
+            for chunk in prompt_agent(project, user_message):
+                accumulated += chunk
+                live.update(Markdown(accumulated))
+
+        console.print(Markdown(accumulated))
+
         print("\n\n")
 
 

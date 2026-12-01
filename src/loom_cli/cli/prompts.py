@@ -15,10 +15,11 @@ def multi_choice(choices: list[str], msg: str) -> int:
         message=msg,
         options=choice_tuples
     )
+    print() # This space is good.
 
     return result
 
 
 def get_user_chat_message():
-    user_message = prompt("[You]: ")
+    user_message = prompt(HTML("<ansigreen>[You]</ansigreen>\n"))
     return {"role": "user", "content": user_message}
