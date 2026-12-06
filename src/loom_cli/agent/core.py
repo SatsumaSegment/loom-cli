@@ -10,7 +10,7 @@ from prompt_toolkit import print_formatted_text, HTML
 def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
     # TODO: System Prompt!
     model = project.model
-    project.append_chat_message(message) # Append letest message to chat historys
+    project.append_chat_message(message) # Append letest message to chat history
     chat_history = project.chat_history
     client = project.client
     client_name = project.client_name
@@ -24,6 +24,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
     # TODO: Need to abstract the client away so this function works with all clients and doesnt need to repeat code
     match client_name.lower():
         case "ollama":
+
             while True:
                 tool_calls = []
                 assistant_content = ""
