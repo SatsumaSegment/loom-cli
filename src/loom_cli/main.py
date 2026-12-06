@@ -40,6 +40,7 @@ def run(project: Project):
 
         printfm(HTML(f"\n\n<purple>[{project.model}]</purple>"), flush=True)
 
+        # TODO: Don't use rich live.. the live markdown rendering is not great.. I'm pretty sure I can make a better one specifically for this app.
         accumulated = ""
         with Live(
             Markdown(""),
