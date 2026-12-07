@@ -35,6 +35,8 @@ def run_command(project_path: Path, command: list[str], allow_network: bool = Tr
 
     cmd.append("--")
 
+    cmd.extend(command)
+
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
 
     return f"stdout: {proc.stdout}\nstderr: {proc.stderr}\nwarn: "
