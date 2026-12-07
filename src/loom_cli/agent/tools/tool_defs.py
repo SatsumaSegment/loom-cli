@@ -51,3 +51,26 @@ get_file_tree_def = {
             },
         }
     }
+
+
+run_command_def = {
+        "type": "function",
+        "function": {
+            "name": "run_command",
+            "description": "Runs a given bash command from the workspace root.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "command": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1,
+                        "description": "Command and arguments as a list of strings, e.g. [\"ls\", \"-la\"]."
+                    }
+                },
+                "required": ["command"]
+            }
+        }
+    }

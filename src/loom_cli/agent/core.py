@@ -2,9 +2,11 @@ from loom_cli.providers.ollama_client import prompt_ollama_model
 from loom_cli.project import Project
 from typing import Any, Iterator
 from loom_cli.agent.tools.tool_register import TOOL_REGISTER
-from loom_cli.agent.tools.tool_defs import read_file_def, write_file_def, get_file_tree_def
+from loom_cli.agent.tools.tool_defs import read_file_def, write_file_def, get_file_tree_def, run_command_def
 
 from prompt_toolkit import print_formatted_text, HTML
+from html import escape
+from textwrap import indent
 
 
 def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | list[Any]]:
@@ -18,7 +20,8 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
     tools = [
         read_file_def,
         write_file_def,
-        get_file_tree_def
+        get_file_tree_def,
+        run_command_def
     ]
 
     # TODO: Need to abstract the client away so this function works with all clients and doesnt need to repeat code
@@ -52,11 +55,12 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
 
                 for call in tool_calls:
                     fn = TOOL_REGISTER.get(call.function.name)
-                    print_formatted_text(HTML(f"<bold>Calling tool: {call.function.name}</bold>"))
+                    print_formatted_text(HTML(f"<bold>Calling tool: <ansiblue>{call.function.name}</ansiblue></bold>"))
                     if fn is None:
                         result = "Tool does not exists."
                     else:
                         result = fn(project.path, **call.function.arguments)
+                    print_formatted_text(HTML(f"<italic>Tool call result:\n<darkviolet>{escape(indent(result, '\t'))}</darkviolet></italic>\n"))
                     project.append_chat_message({
                         "role": "tool",
                         "tool_name": call.function.name,

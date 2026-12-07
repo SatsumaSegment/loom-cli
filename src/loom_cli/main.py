@@ -18,7 +18,7 @@ def setup() -> Project:
     # TODO: implement project loading (i.e. if some file is saved in the project then use it to load in thr project settings and automatically get the client and model for the prject (need a way to change models too))
     # Get full project path
     args = parse_args()
-    full_path = args.path.resolve()
+    full_path = args.workspace.resolve()
     if not full_path.exists():
         raise ValueError("The specified project path does not exist.")
 
