@@ -6,8 +6,9 @@ from loom_cli.agent.core import prompt_agent
 
 from prompt_toolkit import HTML, print_formatted_text
 from rich.markdown import Markdown
-from rich.console import Console
+from rich.console import Console, Group
 from rich.live import Live
+from rich.spinner import Spinner
 
 
 printfm = print_formatted_text
@@ -15,7 +16,7 @@ console = Console()
 
 
 def setup() -> Project:
-    # TODO: implement project loading (i.e. if some file is saved in the project then use it to load in thr project settings and automatically get the client and model for the prject (need a way to change models too))
+    # TODO: implement project loading (i.e. if some file is saved in the project then use it to load the project settings and automatically get the client and model for the project (need a way to change models too))
     # Get full project path
     args = parse_args()
     full_path = args.workspace.resolve()
@@ -42,6 +43,7 @@ def run(project: Project):
 
         # TODO: Don't use rich live.. the live markdown rendering is not great.. I'm pretty sure I can make a better one specifically for this app.
         accumulated = ""
+        spinner = Spinner("dots", text="Working...")
         with Live(
             Markdown(""),
             console=console,
@@ -50,7 +52,7 @@ def run(project: Project):
         ) as live:
             for chunk in prompt_agent(project, user_message):
                 accumulated += chunk
-                live.update(Markdown(accumulated))
+                live.update(Group(Markdown(accumulated), spinner))
 
         console.print(Markdown(accumulated))
 
