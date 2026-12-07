@@ -6,7 +6,7 @@ WHITELIST_COMMANDS = (
     "pwd",
     "grep",
     "touch",
-    "mkdir"`
+    "mkdir"
 )
 
 
