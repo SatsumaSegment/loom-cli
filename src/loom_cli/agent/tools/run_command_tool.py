@@ -11,6 +11,10 @@ WHITELIST_COMMANDS = (
 
 
 def run_command(project_path: Path, command: list[str], allow_network: bool = True) -> str:
+    exe = Path(command[0]).name
+    if exe not in WHITELIST_COMMANDS:
+        return f"stdout: \nstderr: \nwarn: command: `{exe}` is not allowed."
+
     workspace = str(project_path)
     home = str(Path.home())
 
@@ -31,13 +35,6 @@ def run_command(project_path: Path, command: list[str], allow_network: bool = Tr
 
     cmd.append("--")
 
-    warn = ""
-    for c in command:
-        if not c.startswith(WHITELIST_COMMANDS):
-            cmd.append(c)
-        else:
-            warn += f"command: `{c.split(' ')[0]}` is not allowed. "
-
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
 
-    return f"stdout: {proc.stdout}\nstderr: {proc.stderr}\nwarn: {warn}"
+    return f"stdout: {proc.stdout}\nstderr: {proc.stderr}\nwarn: "
