@@ -48,6 +48,7 @@ write_file_def = {
             "Delegates code generation to a separate coder model and writes "
             "the file to disk. The coder cannot see other project files unless "
             "you list them in `source_files`."
+            "This tool writes a single file only, it must be called per file."
         ),
         "parameters": {
             "type": "object",
@@ -64,9 +65,8 @@ write_file_def = {
                     "items": {"type": "string"},
                     "description": (
                         "Existing files the coder needs to read for matching "
-                        "IDs, classes, imports, or edits. Pass [] for the first "
-                        "file in a blank project or when the file does not link "
-                        "to other project files."
+                        "IDs, classes, imports, or edits."
+                        "Pass an empty list when source files are not required."
                     ),
                 },
             },

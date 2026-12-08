@@ -55,7 +55,7 @@ def prompt_agent(project: Project, message: dict[str, Any]) -> Iterator[str | li
 
                 for call in tool_calls:
                     fn = TOOL_REGISTER.get(call.function.name)
-                    print_formatted_text(HTML(f"<bold>Calling tool: <ansiblue>{call.function.name}</ansiblue></bold>"))
+                    print_formatted_text(HTML(f"<bold>Calling tool: <ansiblue>{call.function.name}</ansiblue> Args: <ansigreen>{call.function.arguments}</ansigreen></bold>"))
                     if fn is None:
                         result = "Tool does not exists."
                     else:
