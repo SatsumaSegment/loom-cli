@@ -17,65 +17,63 @@ read_file_def = {
     }
 
 
-write_file_def = {
-        "type": "function",
-        "function": {
-            "name": "write_file",
-            "description": "Writes the supplied file contents to a given file path. Creates an empty file if no file contents is given.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Relative path to the file from the workspace root (must include file name)."
-                    },
-                    "file_contents": {
-                        "type": "string",
-                        "description": "The content to be written to the file."
-                    },
-                },
-                "required": ["file_path"]
-            }
-        }
-    }
-
-
 # write_file_def = {
-#     "type": "function",
-#     "function": {
-#         "name": "write_file",
-#         "description": (
-#             "Delegates writing or updating a file to a specialized coding agent. "
-#             "Provide clear requirements and specifications for what the file should contain."
-#         ),
-#         "parameters": {
-#             "type": "object",
-#             "properties": {
-#                 "file_path": {
-#                     "type": "string",
-#                     "description": "Relative path to the file from the workspace root (must include file name).",
+#         "type": "function",
+#         "function": {
+#             "name": "write_file",
+#             "description": "Writes the supplied file contents to a given file path. Creates an empty file if no file contents is given.",
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {
+#                     "file_path": {
+#                         "type": "string",
+#                         "description": "Relative path to the file from the workspace root (must include file name)."
+#                     },
+#                     "file_contents": {
+#                         "type": "string",
+#                         "description": "The content to be written to the file."
+#                     },
 #                 },
-#                 "instructions": {
-#                     "type": "string",
-#                     "description": (
-#                         "Detailed instructions for the coding agent on what to write or change in this file "
-#                         "(behavior, functions/classes, edge cases, imports, formatting). "
-#                         "Leave empty to create an empty file."
-#                     ),
-#                 },
-#                 "context": {
-#                     "type": "string",
-#                     "description": (
-#                         "Optional project context, types, APIs, or constraints the coding agent needs "
-#                         "to match the rest of the codebase."
-#                     ),
-#                 },
-#             },
-#             "required": ["file_path", "instructions"],
-#         },
-#     },
-# }
+#                 "required": ["file_path"]
+#             }
+#         }
+#     }
 
+
+write_file_def = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": (
+            "Delegates code generation to a separate coder model and writes "
+            "the file to disk. The coder cannot see other project files unless "
+            "you list them in `source_files`."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "context_message": {
+                    "type": "string",
+                    "description": (
+                        "Instructions for what to write, including target "
+                        "file names, features, and constraints."
+                    ),
+                },
+                "source_files": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": (
+                        "Existing files the coder needs to read for matching "
+                        "IDs, classes, imports, or edits. Pass [] for the first "
+                        "file in a blank project or when the file does not link "
+                        "to other project files."
+                    ),
+                },
+            },
+            "required": ["context_message", "source_files"],
+        },
+    },
+}
 
 get_file_tree_def = {
         "type": "function",
