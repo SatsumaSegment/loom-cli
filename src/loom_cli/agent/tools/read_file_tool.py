@@ -14,7 +14,7 @@ def read_file(project_path: Path, file_path: str) -> str:
         contents = ""
         with open(file_path, "r") as f:
             for n, line in enumerate(f, start=1):
-                    contents = f"{n}  {line}"
+                    contents += f"{n}  {line}"
 
         return contents
     except Exception as e:
