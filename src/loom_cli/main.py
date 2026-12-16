@@ -3,16 +3,13 @@ from loom_cli.providers.core import get_available_models, get_client
 from loom_cli.project import Project
 from loom_cli.cli.prompts import multi_choice, get_user_chat_message
 from loom_cli.agent.core import prompt_agent
+from loom_cli.cli.markdown_renderer import MarkdownRenderer
 
 from prompt_toolkit import HTML, print_formatted_text
-from rich.markdown import Markdown
-from rich.console import Console, Group
-from rich.live import Live
-from rich.spinner import Spinner
 
 
 printfm = print_formatted_text
-console = Console()
+renderer = MarkdownRenderer()
 
 
 def setup() -> Project:
@@ -43,18 +40,23 @@ def run(project: Project):
 
         # TODO: Don't use rich live.. the live markdown rendering is not great.. I'm pretty sure I can make a better one specifically for this app.
         accumulated = ""
-        spinner = Spinner("dots", text="Working...")
-        with Live(
-            Markdown(""),
-            console=console,
-            refresh_per_second=12,
-            transient=True,
-        ) as live:
-            for chunk in prompt_agent(project, user_message):
-                accumulated += chunk
-                live.update(Group(Markdown(accumulated), spinner))
+        line = ""
+        for chunk in prompt_agent(project, user_message):
+            accumulated += chunk
+            parts = chunk.split("\n")
+            for index, part in enumerate(parts):
+                if part:
+                    line += part
+                    print(f"\033[2m{part}\033[22m", end="", flush=True)
+                if index < len(parts) - 1:
+                    renderer.clear_streamed_line(line)
+                    renderer.render_line(line)
+                    line = ""
 
-        console.print(Markdown(accumulated))
+        if line:
+            renderer.clear_streamed_line(line)
+            renderer.render_line(line)
+        renderer.flush()
 
         print("\n\n")
 

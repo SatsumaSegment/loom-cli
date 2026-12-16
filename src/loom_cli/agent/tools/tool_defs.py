@@ -1,20 +1,20 @@
 read_file_def = {
-        "type": "function",
-        "function": {
-            "name": "read_file",
-            "description": "Read the text content of the given file.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Relative path to the file from the workspace root."
-                    },
+    "type": "function",
+    "function": {
+        "name": "read_file",
+        "description": "Read the text content of the given file.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Relative path to the file from the workspace root."
                 },
-                "required": ["path"]
-            }
+            },
+            "required": ["path"]
         }
     }
+}
 
 
 # write_file_def = {
@@ -76,36 +76,36 @@ write_file_def = {
 }
 
 get_file_tree_def = {
-        "type": "function",
-        "function": {
-            "name": "get_file_tree",
-            "description": "Gets the project's file tree, starting from the workspace root.",
-            "parameters": {
-                "type": "object",
-                "properties": {},
-            },
-        }
+    "type": "function",
+    "function": {
+        "name": "get_file_tree",
+        "description": "Gets the project's file tree, starting from the workspace root.",
+        "parameters": {
+            "type": "object",
+            "properties": {},
+        },
     }
+}
 
 
 run_command_def = {
-        "type": "function",
-        "function": {
-            "name": "run_command",
-            "description": "Runs a given bash command from the workspace root.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "command": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        },
-                        "minItems": 1,
-                        "description": "Command and arguments as a list of strings, e.g. [\"ls\", \"-la\"]."
-                    }
-                },
-                "required": ["command"]
-            }
+    "type": "function",
+    "function": {
+        "name": "run_command",
+        "description": "Runs a given bash command from the workspace root.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "description": "Command and arguments as a list of strings, e.g. [\"ls\", \"-la\"]."
+                }
+            },
+            "required": ["command"]
         }
     }
+}
